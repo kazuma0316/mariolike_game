@@ -1,0 +1,35 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.pyo
+
+# ===== 仮想環境 =====
+.venv/
+venv/
+env/
+
+# ===== ビルド・配布物（PyInstaller などで exe 化した場合） =====
+build/
+dist/
+*.spec
+*.egg-info/
+
+# ===== エディタ・IDE =====
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# ===== OS が勝手に作るファイル =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 動画・録画素材（サイズが大きいので Git に入れない） =====
+*.mp4
+*.mkv
+*.mov
+
+# ===== その他 =====
+*.log
+.env
