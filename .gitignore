@@ -15,10 +15,7 @@ dist/
 *.egg-info/
 
 # ===== エディタ・IDE =====
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-.idea/
+.vscode/
 
 # ===== OS が勝手に作るファイル =====
 .DS_Store
