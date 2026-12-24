@@ -23,6 +23,8 @@ git clone https://github.com/USERNAME/REPOSITORY.git
 cd REPOSITORY
 ```
 
+ここまでは完了
+
 ### 新規リポジトリを作成する場合
 
 GitHubで空のリポジトリを作成し、ローカルのプロジェクトフォルダ内で以下を実行する。
