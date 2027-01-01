@@ -1,26 +1,33 @@
 import pygame
 
+from game import settings
+
 pygame.init()
 
-WIDTH = 800
-HEIGHT = 450
-
-screen = pygame.display.set_mode((WIDTH, HEIGHT))
+screen = pygame.display.set_mode(
+    (settings.SCREEN_WIDTH, settings.SCREEN_HEIGHT)
+)
 pygame.display.set_caption("2D Action")
 clock = pygame.time.Clock()
 
-# プレイヤーの位置と大きさ
-x = 100.0
-y = 340.0
-player = pygame.Rect(int(x), int(y), 40, 60)
-
 # 地面
-ground = pygame.Rect(0, 400, WIDTH, 50)
+ground = pygame.Rect(
+    0,
+    settings.SCREEN_HEIGHT - settings.TILE_SIZE,
+    settings.SCREEN_WIDTH,
+    settings.TILE_SIZE,
+)
 
-# 移動に使う値
-MOVE_SPEED = 300   # 横の移動速度：ピクセル/秒
-JUMP_SPEED = 650   # ジャンプの初速
-GRAVITY = 1800    # 重力による加速度
+# プレイヤーの初期位置を床の高さに合わせる。
+player = pygame.Rect(0, 0, 40, 60)
+player.bottomleft = (100, ground.top)
+x, y = map(float, player.topleft)
+
+# サンプルは経過時間を秒で扱うので、速度と加速度を秒単位に換算する。
+MOVE_SPEED = settings.PLAYER_MOVE_SPEED * settings.FPS
+JUMP_SPEED = settings.PLAYER_JUMP_SPEED * settings.FPS
+GRAVITY = settings.GRAVITY * settings.FPS ** 2
+MAX_FALL_SPEED = settings.MAX_FALL_SPEED * settings.FPS
 
 velocity_y = 0.0
 on_ground = True
@@ -28,7 +35,7 @@ running = True
 
 while running:
     # 前フレームからの経過時間を秒に変換
-    dt = min(clock.tick(60) / 1000.0, 0.05)
+    dt = min(clock.tick(settings.FPS) / 1000.0, 0.05)
 
     # ① イベント処理
     for event in pygame.event.get():
@@ -52,10 +59,10 @@ while running:
         x += MOVE_SPEED * dt
 
     # 画面の左右から出ないようにする
-    x = max(0.0, min(x, WIDTH - player.width))
+    x = max(0.0, min(x, settings.SCREEN_WIDTH - player.width))
 
     # ③ 重力と縦移動
-    velocity_y += GRAVITY * dt
+    velocity_y = min(velocity_y + GRAVITY * dt, MAX_FALL_SPEED)
     y += velocity_y * dt
 
     # 画面の横幅全体にある地面への着地だけを処理
